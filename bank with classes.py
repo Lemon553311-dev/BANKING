@@ -1,12 +1,13 @@
+taxbalance=0
+
 class Bank():
     bal=0
-    taxbalance=0
     def addbalance(self, money):
         self.bal+=money
     def removebalance(self, money):
         # i dont care about this enough
         tax=money*0.1
-        Bank.taxbalance+=tax
+        taxbalance+=tax
         self.bal-=money-tax
     def checkbalance(self):
         return self.bal
@@ -30,4 +31,4 @@ pay(john, bob, 100)
 # maybe later if i feel like fixing it
 print(f"Bob's balance after payment: {bob.checkbalance()}")
 print(f"John's balance after payment: {john.checkbalance()}")
-print(f"Bank tax balance: {Bank.taxbalance}")
+print(f"Bank tax balance: {taxbalance}")
