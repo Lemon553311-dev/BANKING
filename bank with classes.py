@@ -1,20 +1,23 @@
-taxbalance=0
-
+taxbalance=float(0)
+taxrate=0.1 # 0 to 1
 class Bank():
-    bal=0
+    bal=float(0)
     def addbalance(self, money):
         self.bal+=money
     def removebalance(self, money):
         # i dont care about this enough
-        tax=money*0.1
+        global taxbalance
+        tax=money*taxrate
         taxbalance+=tax
-        self.bal-=money-tax
+        self.bal-=money+tax
     def checkbalance(self):
         return self.bal
     
 def pay(sender, receiver, amount):
-    if amount > sender.checkbalance():
-        print('no money')
+    reqbal = sender.checkbalance()+amount*taxrate
+
+    if reqbal > sender.checkbalance():
+        print('BROKE ASS')
     else:
         sender.removebalance(amount)
         receiver.addbalance(amount)
@@ -23,12 +26,11 @@ def pay(sender, receiver, amount):
 john = Bank()
 bob = Bank()
 
-john.addbalance(10000000000)
-print(f"john: {john.checkbalance()}")
+john.addbalance(100)
+print(f"john balance 1: {john.checkbalance()}")
 
-print(f"bob: {bob.checkbalance()}")
+print(f"bob balance 1: {bob.checkbalance()}")
 pay(john, bob, 100)
-# maybe later if i feel like fixing it
-print(f"Bob's balance after payment: {bob.checkbalance()}")
-print(f"John's balance after payment: {john.checkbalance()}")
-print(f"Bank tax balance: {taxbalance}")
+print(f"bob balance 2: {bob.checkbalance()}")
+print(f"john balance 2: {john.checkbalance()}")
+print(f"Tax collection: {taxbalance}")
