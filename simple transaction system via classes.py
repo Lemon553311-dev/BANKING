@@ -23,10 +23,11 @@ john = Bank()
 bob = Bank()
 
 john.addbalance(10000000000)
-print(john.checkbalance())
+print(f"john: {john.checkbalance()}")
 
-print(bob.checkbalance())
+print(f"bob: {bob.checkbalance()}")
 pay(john, bob, 100)
-print(bob.checkbalance())
-print(john.checkbalance())
-print(Bank.taxbalance)
+# maybe later if i feel like fixing it
+print(f"Bob's balance after payment: {bob.checkbalance()}")
+print(f"John's balance after payment: {john.checkbalance()}")
+print(f"Bank tax balance: {Bank.taxbalance}")
