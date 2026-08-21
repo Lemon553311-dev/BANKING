@@ -3,9 +3,12 @@ import os
 
 if not os.path.exists("bank.db"): 
     bank.init_local_db()
+    bank.create_user("john")
+    bank.create_user("pete")
 
+print(bank.transfer("john", "pete", 0, "mony"))
+print(f"john balance: {bank.balance('john')}")
+print(f"pete balance: {bank.balance('pete')}")
 
-bank.create_user("john")
-bank.create_user("pete")
-bank.transfer("john", "pete", 10.0**100, "mony")
-print(f"John's balance: {bank.balance('john')}")
+for i in range(5000):
+    bank.transfer("john", "pete", 0, f"troll'd. lol. lmao even ({i})")
